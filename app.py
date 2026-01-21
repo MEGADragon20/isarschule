@@ -13,7 +13,7 @@ def calculate_grade():
     hefte = [int(i) for i in request.args.get("heft", type=str).split(",")]
 
     halb_schnitt = (2*sum(noten)+sum(hefte)) / (2*len(noten)+len(hefte))
-    schnitt = (sa + halb_schnitt)/2
+    schnitt = round((sa + halb_schnitt)/2,2)
 
     return render_template("result.html", schnitt=schnitt)
 
